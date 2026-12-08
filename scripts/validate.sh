@@ -8,6 +8,7 @@ dirs=(
   argocd/apps
   environments/dev environments/staging environments/prod
   apps/whoami/overlays/dev apps/whoami/overlays/staging apps/whoami/overlays/prod
+  apps/demo/overlays/dev apps/demo/overlays/staging apps/demo/overlays/prod
 )
 
 for d in "${dirs[@]}"; do
