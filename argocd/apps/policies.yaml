@@ -1,0 +1,22 @@
+# Politiques Kyverno (audit). Vague 3 : après les namespaces (0), les environnements (1) et les applications (2).
+# Kyverno doit être installé avant (docs/bootstrap.md) : sans ses CRD, cette Application reste en erreur.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: policies
+  namespace: platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  project: vps-platform
+  source:
+    repoURL: https://github.com/Ronaldo-F-dev/vps-platform-gitops.git
+    targetRevision: main
+    path: policies
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
