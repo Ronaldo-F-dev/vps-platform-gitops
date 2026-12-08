@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 
 dirs=(
   clusters/vps/namespaces
+  argocd/apps
   environments/dev environments/staging environments/prod
   apps/whoami/overlays/dev apps/whoami/overlays/staging apps/whoami/overlays/prod
 )
