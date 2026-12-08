@@ -1,0 +1,29 @@
+# Moteur de politiques. Installé par le helm-controller de K3s (comme cert-manager) : chart épinglé.
+# Kyverno 1.20 n'exécute plus les anciennes ClusterPolicy : les politiques de ce dépôt utilisent les types
+# policies.kyverno.io (ValidatingPolicy, ImageValidatingPolicy). Voir ADR-011 et docs/security-controls.md.
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: kyverno
+  namespace: kube-system
+spec:
+  repo: https://kyverno.github.io/kyverno
+  chart: kyverno
+  version: 3.10.0   # Kyverno v1.20.0
+  targetNamespace: platform
+  valuesContent: |-
+    # Budget : politiques = ~1 Go avec Argo CD et cert-manager (document maître). On garde l'admission
+    # (évalue les politiques) et les rapports ; le nettoyage et le scan de fond sont désactivés.
+    cleanupController:
+      enabled: false
+    backgroundController:
+      enabled: false
+    admissionController:
+      container:
+        resources:
+          requests: { cpu: 50m, memory: 128Mi }
+          limits: { cpu: 300m, memory: 384Mi }
+    reportsController:
+      resources:
+        requests: { cpu: 10m, memory: 64Mi }
+        limits: { cpu: 100m, memory: 128Mi }
