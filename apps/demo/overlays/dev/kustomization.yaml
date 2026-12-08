@@ -10,9 +10,9 @@ patches:
 images:
   - name: demo-api
     newName: ghcr.io/ronaldo-f-dev/demo-api
-    newTag: sha-433a0ff
-    digest: sha256:f8cb2e4f03a99120c4879ad7f3ad989f1671071a4abf9482d29f7b571ba940a6
+    newTag: sha-0073167
+    digest: sha256:209111113af59d6679cf5866ee663d72bab1f33a40523d80c2a8be6931ea9f76
   - name: demo-worker
     newName: ghcr.io/ronaldo-f-dev/demo-worker
-    newTag: sha-433a0ff
-    digest: sha256:18807bb8068330092c3107d6f7051ec83f52ad0df8fb17afe6ff9e884c1e1e73
+    newTag: sha-0073167
+    digest: sha256:6b7dcd6e475bcc41b088dadfc881ae326bec678ac2914f94ecc342b13b1c68ed
