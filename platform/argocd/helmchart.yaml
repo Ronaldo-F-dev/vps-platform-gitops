@@ -1,0 +1,42 @@
+# Installé par le helm-controller de K3s (comme cert-manager) : chart épinglé, décrit dans Git.
+# Argo CD ne se gère pas lui-même à ce stade : cette installation est appliquée à la main (docs/bootstrap.md).
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: argocd
+  namespace: kube-system
+spec:
+  repo: https://argoproj.github.io/argo-helm
+  chart: argo-cd
+  version: 10.20.6   # Argo CD v3.6.4
+  targetNamespace: platform
+  valuesContent: |-
+    crds:
+      keep: true
+    # Composants non justifiés au Projet 3 : désactivés pour tenir le budget mémoire (ADR-004).
+    dex:
+      enabled: false
+    notifications:
+      enabled: false
+    applicationSet:
+      replicas: 0
+    configs:
+      params:
+        # TLS terminé par Traefik : le serveur Argo CD parle HTTP en interne.
+        server.insecure: true
+    controller:
+      resources:
+        requests: { cpu: 100m, memory: 192Mi }
+        limits: { cpu: 500m, memory: 384Mi }
+    server:
+      resources:
+        requests: { cpu: 25m, memory: 64Mi }
+        limits: { cpu: 200m, memory: 128Mi }
+    repoServer:
+      resources:
+        requests: { cpu: 50m, memory: 96Mi }
+        limits: { cpu: 300m, memory: 192Mi }
+    redis:
+      resources:
+        requests: { cpu: 10m, memory: 32Mi }
+        limits: { cpu: 100m, memory: 64Mi }
