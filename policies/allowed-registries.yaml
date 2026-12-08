@@ -1,0 +1,26 @@
+# Seuls les registres listés sont autorisés. MODE AUDIT (voir verify-image-signature.yaml pour passer en blocage).
+# Tiers autorisés : redis (Docker Hub, officiel) et traefik/whoami (Projet 2). Toute nouvelle source = exception tracée.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: allowed-registries
+spec:
+  validationActions: [Audit]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+    namespaceSelector:
+      matchExpressions:
+        - key: platform.vps/environment
+          operator: In
+          values: [dev, staging, prod]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          c.image.startsWith('ghcr.io/ronaldo-f-dev/') ||
+          c.image.startsWith('redis:') ||
+          c.image.startsWith('traefik/whoami:'))
+      message: image hors des registres autorisés (ghcr.io/ronaldo-f-dev, redis, traefik/whoami)
