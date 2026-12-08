@@ -1,0 +1,34 @@
+# Image signée par la CI de demo-service-platform (Cosign keyless, identité OIDC GitHub Actions).
+# Modèle de confiance (ADR-011) : on fait confiance à une identité de workflow précise, pas à une clé stockée.
+# MODE AUDIT : toute violation est signalée dans un rapport. Passer validationActions à [Deny] sur staging
+# et prod seulement après avoir lu les rapports et traité les exceptions (docs/security-controls.md).
+apiVersion: policies.kyverno.io/v1
+kind: ImageValidatingPolicy
+metadata:
+  name: verify-image-signature
+spec:
+  validationActions: [Audit]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+    namespaceSelector:
+      matchExpressions:
+        - key: platform.vps/environment
+          operator: In
+          values: [dev, staging, prod]
+  matchImageReferences:
+    - glob: ghcr.io/ronaldo-f-dev/*
+  attestors:
+    - name: cosign
+      cosign:
+        keyless:
+          identities:
+            - issuer: https://token.actions.githubusercontent.com
+              subject: https://github.com/Ronaldo-F-dev/demo-service-platform/.github/workflows/ci.yml@refs/heads/main
+  validations:
+    - expression: >-
+        images.containers.map(image, verifyImageSignatures(image, [attestors.cosign])).all(e, e > 0)
+      message: l'image doit être signée par le workflow ci.yml de demo-service-platform (branche main)
