@@ -1,5 +1,5 @@
 # Périmètre d'Argo CD : un seul dépôt source, uniquement les namespaces de la plateforme.
-# Les droits cluster sont limités aux Namespace : Argo CD ne peut pas créer de ClusterRole ni de CRD ici.
+# Les droits cluster sont limités aux Namespace et aux politiques Kyverno : pas de ClusterRole ni de CRD.
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -16,3 +16,5 @@ spec:
     - { server: https://kubernetes.default.svc, namespace: platform }
   clusterResourceWhitelist:
     - { group: "", kind: Namespace }
+    - { group: policies.kyverno.io, kind: ValidatingPolicy }
+    - { group: policies.kyverno.io, kind: ImageValidatingPolicy }
