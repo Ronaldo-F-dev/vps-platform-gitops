@@ -1,0 +1,18 @@
+# Périmètre d'Argo CD : un seul dépôt source, uniquement les namespaces de la plateforme.
+# Les droits cluster sont limités aux Namespace : Argo CD ne peut pas créer de ClusterRole ni de CRD ici.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: vps-platform
+  namespace: platform
+spec:
+  description: Environnements dev, staging et prod du VPS
+  sourceRepos:
+    - https://github.com/Ronaldo-F-dev/vps-platform-gitops.git
+  destinations:
+    - { server: https://kubernetes.default.svc, namespace: dev }
+    - { server: https://kubernetes.default.svc, namespace: staging }
+    - { server: https://kubernetes.default.svc, namespace: prod }
+    - { server: https://kubernetes.default.svc, namespace: platform }
+  clusterResourceWhitelist:
+    - { group: "", kind: Namespace }
