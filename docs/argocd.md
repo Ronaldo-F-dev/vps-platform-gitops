@@ -23,8 +23,8 @@ argocd/apps/             Une Application par dossier déployé
 |---|---|---|
 | `namespaces` | `clusters/vps/namespaces` | automatique |
 | `env-dev`, `env-staging` | `environments/<env>` | automatique (prune + selfHeal) |
-| `whoami-dev`, `whoami-staging` | `apps/whoami/overlays/<env>` | automatique (prune + selfHeal) |
-| `env-prod`, `whoami-prod` | `environments/prod`, `apps/whoami/overlays/prod` | **manuelle** |
+| `whoami-dev`, `whoami-staging`, `demo-dev`, `demo-staging` | `apps/whoami/overlays/<env>` | automatique (prune + selfHeal) |
+| `env-prod`, `whoami-prod`, `demo-prod` | `environments/prod`, `apps/whoami/overlays/prod`, `apps/demo/overlays/prod` | **manuelle** |
 
 ## Promotion
 1. dev : tout merge sur `main` qui modifie l'overlay dev est appliqué automatiquement.
@@ -39,3 +39,11 @@ Le rollback est donc un mécanisme Git, pas un `kubectl` manuel.
 ## Ce que ce dépôt ne contient pas
 - Le secret d'accès au dépôt si celui-ci est privé : à créer dans le cluster, jamais dans Git (ADR-005).
 - Le mot de passe admin initial d'Argo CD : lu dans le cluster, changé à la première connexion.
+
+## Application de démonstration (`apps/demo`)
+Trois composants : `api`, `worker` (service métier) et `redis` (file et résultats, sans volume persistant).
+Le code et la CI vivent dans `demo-service-platform`. Le tag et le digest des images sont écrits dans la
+section `images:` de chaque overlay, uniquement par la pull request ouverte par la CI. La valeur `bootstrap`
+est un marqueur : aucune image n'existe avant la première publication.
+Budget par environnement : 256 Mi de limites mémoire pour la démo (plafond 512 Mi, avec `whoami`).
+`scripts/check-prod-manifests.sh` contrôle l'absence de Secret en clair et d'image non traçable.
