@@ -1,0 +1,24 @@
+# L'hôte et l'émetteur sont fournis par chaque overlay (docs/naming.md).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - demo.invalid
+      secretName: demo-tls
+  rules:
+    - host: demo.invalid
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  name: http
