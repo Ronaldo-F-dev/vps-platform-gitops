@@ -1,0 +1,25 @@
+# Interface web d'Argo CD : argocd.platform.<base> (docs/naming.md). Service HTTP car TLS est terminé par Traefik.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd
+  namespace: platform
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - argocd.platform.169.58.11.221.sslip.io
+      secretName: argocd-tls
+  rules:
+    - host: argocd.platform.169.58.11.221.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  name: http
