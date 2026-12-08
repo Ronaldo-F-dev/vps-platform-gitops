@@ -12,6 +12,8 @@ contient que des manifests Kubernetes.
 - `docs/bootstrap.md` : ordre d'application manuel (Projet 2)
 - `docs/argocd.md` : flux GitHub -> GHCR -> Argo CD -> K3s, app-of-apps, promotion et rollback
 - `docs/promotion-guide.md` : promouvoir dev -> staging -> prod, dérive, rollback
+- `docs/security-controls.md` : matrice des contrôles, passage en blocage, exceptions
+- `docs/supply-chain.md` : SBOM, signature Cosign, vérification
 - `docs/naming.md` : namespaces, URLs, domaine
 - `docs/access-matrix.md` : qui peut lire, déployer, administrer
 - `docs/isolation-limits.md` : ce qu'un namespace n'isole pas
