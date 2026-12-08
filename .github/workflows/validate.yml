@@ -22,9 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # Mode AUDIT : le rapport est lu et trié avant de rendre le contrôle bloquant (docs/security-controls.md).
-      - name: Checkov on the Kubernetes manifests
-        uses: bridgecrewio/checkov-action@v12.1347.0
+      # Checkov est lancé directement : l'action dédiée échoue sur un rapport volumineux (« Argument list too long »).
+      - uses: actions/setup-python@v7
         with:
-          directory: .
-          framework: kubernetes
-          soft_fail: true
+          python-version: "3.13"
+      - name: Checkov on the Kubernetes manifests
+        run: |
+          pip install checkov==3.4.14
+          checkov -d . --framework kubernetes --soft-fail --compact --quiet
