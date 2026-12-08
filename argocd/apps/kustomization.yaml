@@ -11,3 +11,4 @@ resources:
   - demo-dev.yaml
   - demo-staging.yaml
   - demo-prod.yaml
+  - policies.yaml
