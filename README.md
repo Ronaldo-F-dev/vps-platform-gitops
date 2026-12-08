@@ -10,6 +10,7 @@ contient que des manifests Kubernetes.
 ## Documentation
 - `docs/structure.md` : arborescence et préparation Argo CD
 - `docs/bootstrap.md` : ordre d'application manuel (Projet 2)
+- `docs/argocd.md` : flux GitHub -> GHCR -> Argo CD -> K3s, app-of-apps, promotion et rollback
 - `docs/naming.md` : namespaces, URLs, domaine
 - `docs/access-matrix.md` : qui peut lire, déployer, administrer
 - `docs/isolation-limits.md` : ce qu'un namespace n'isole pas
