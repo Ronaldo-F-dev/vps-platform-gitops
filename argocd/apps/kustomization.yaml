@@ -8,3 +8,6 @@ resources:
   - whoami-dev.yaml
   - whoami-staging.yaml
   - whoami-prod.yaml
+  - demo-dev.yaml
+  - demo-staging.yaml
+  - demo-prod.yaml
