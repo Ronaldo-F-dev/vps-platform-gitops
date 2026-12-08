@@ -39,3 +39,14 @@ scripts/test-quota.sh
 scripts/test-networkpolicy.sh
 ```
 Consigner les sorties dans `docs/evidence/` (daté) et mettre à jour `docs/test-log.md` de `vps-platform-infra`.
+
+## 4. Argo CD (Projet 3)
+À faire seulement quand les preuves du Projet 2 sont consignées : Argo CD reprend ensuite l'application manuelle.
+```bash
+kubectl apply -f platform/argocd/helmchart.yaml
+kubectl -n platform rollout status deploy/argocd-server deploy/argocd-repo-server --timeout=300s
+kubectl apply -f platform/argocd/ingress.yaml
+kubectl apply -f argocd/project.yaml
+kubectl apply -f argocd/root.yaml
+```
+Dépôt privé : créer d'abord le secret d'accès dans le cluster (jamais dans Git). Voir `docs/argocd.md`.
