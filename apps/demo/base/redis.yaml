@@ -42,6 +42,11 @@ spec:
             exec:
               command: ["redis-cli", "ping"]
             periodSeconds: 10
+          livenessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 10
+            periodSeconds: 20
           volumeMounts:
             - name: data
               mountPath: /data
