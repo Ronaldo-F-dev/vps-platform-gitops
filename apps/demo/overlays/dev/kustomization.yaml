@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+resources:
+  - ../../base
+patches:
+  - path: ingress-patch.yaml
+# Version déployée : tag + digest, écrits uniquement par la pull request de promotion (docs/argocd.md).
+# "bootstrap" est un marqueur : aucune image n'existe tant que la CI n'a pas publié.
+images:
+  - name: demo-api
+    newName: ghcr.io/ronaldo-f-dev/demo-api
+    newTag: bootstrap
+  - name: demo-worker
+    newName: ghcr.io/ronaldo-f-dev/demo-worker
+    newTag: bootstrap
