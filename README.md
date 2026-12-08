@@ -13,6 +13,7 @@ contient que des manifests Kubernetes.
 - `docs/naming.md` : namespaces, URLs, domaine
 - `docs/access-matrix.md` : qui peut lire, déployer, administrer
 - `docs/isolation-limits.md` : ce qu'un namespace n'isole pas
+- `docs/evidence/` : preuves d'exécution (convention et liste attendue)
 
 ## Règles
 - Aucun secret dans ce dépôt, aucun kubeconfig, aucune adresse e-mail personnelle.
