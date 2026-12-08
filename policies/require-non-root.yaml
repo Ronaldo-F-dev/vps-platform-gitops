@@ -1,0 +1,24 @@
+# Chaque conteneur doit s'exécuter en non-root (au niveau du pod ou du conteneur). MODE AUDIT.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-non-root
+spec:
+  validationActions: [Audit]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+    namespaceSelector:
+      matchExpressions:
+        - key: platform.vps/environment
+          operator: In
+          values: [dev, staging, prod]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          (has(c.securityContext) && has(c.securityContext.runAsNonRoot) && c.securityContext.runAsNonRoot) ||
+          (has(object.spec.securityContext) && has(object.spec.securityContext.runAsNonRoot) && object.spec.securityContext.runAsNonRoot))
+      message: runAsNonRoot doit valoir true (pod ou conteneur)
