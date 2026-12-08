@@ -50,3 +50,11 @@ kubectl apply -f argocd/project.yaml
 kubectl apply -f argocd/root.yaml
 ```
 Dépôt privé : créer d'abord le secret d'accès dans le cluster (jamais dans Git). Voir `docs/argocd.md`.
+
+## 5. Kyverno et politiques d'audit (Projet 4)
+Kyverno doit être présent avant que l'Application `policies` ne synchronise (ses CRD en dépendent).
+```bash
+kubectl apply -f platform/kyverno/helmchart.yaml
+kubectl -n platform rollout status deploy/kyverno-admission-controller --timeout=300s
+```
+Les politiques sont ensuite appliquées par Argo CD (Application `policies`), toutes en audit.
