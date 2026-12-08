@@ -12,8 +12,8 @@ précis et laisse une trace.
 | 4 | Trivy | CI `demo-service-platform` (job `publish`) | CVE CRITICAL corrigeables de l'image | blocage | développeur |
 | 5 | Syft (SBOM SPDX) | CI `demo-service-platform` | inventaire des composants | production d'artefact | développeur |
 | 6 | Cosign keyless | CI `demo-service-platform` | origine et intégrité de l'image | production d'artefact | plateforme |
-| 7 | Checkov Kubernetes | CI `vps-platform-gitops` | défauts des manifestes | audit | plateforme |
-| 8 | Checkov Ansible | CI `vps-platform-infra` | défauts du code d'infrastructure | audit | plateforme |
+| 7 | Checkov Kubernetes | CI `vps-platform-gitops` | défauts des manifestes (tri : `checkov-triage.md`) | audit | plateforme |
+| 8 | Checkov secrets + workflows | CI `vps-platform-infra` | secrets en clair, workflows (pas de cadre Ansible dans Checkov) | audit | plateforme |
 | 9 | Kyverno `verify-image-signature` | cluster | image signée par la CI | audit, blocage prévu staging puis prod | plateforme |
 | 10 | Kyverno `allowed-registries` | cluster | registres autorisés | audit | plateforme |
 | 11 | Kyverno `require-non-root` | cluster | pas d'exécution en root | audit | plateforme |
