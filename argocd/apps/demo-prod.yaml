@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-prod
+  namespace: platform
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  project: vps-platform
+  source:
+    repoURL: https://github.com/Ronaldo-F-dev/vps-platform-gitops.git
+    targetRevision: main
+    path: apps/demo/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  # prod : synchronisation manuelle, validation explicite avant mise en production.
+  syncPolicy: {}
