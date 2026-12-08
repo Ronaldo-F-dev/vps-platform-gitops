@@ -1,0 +1,27 @@
+# Un manifeste de Deployment sans requests ET limits est refusé par la politique cible (critère 66).
+# On contrôle le Deployment (le manifeste versionné) et non le Pod : le LimitRange ajouterait des valeurs
+# par défaut aux pods et masquerait le défaut du manifeste. MODE AUDIT.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-resources
+spec:
+  validationActions: [Audit]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments]
+    namespaceSelector:
+      matchExpressions:
+        - key: platform.vps/environment
+          operator: In
+          values: [dev, staging, prod]
+  validations:
+    - expression: >-
+        object.spec.template.spec.containers.all(c,
+          has(c.resources) && has(c.resources.requests) && has(c.resources.limits) &&
+          'cpu' in c.resources.requests && 'memory' in c.resources.requests &&
+          'cpu' in c.resources.limits && 'memory' in c.resources.limits)
+      message: chaque conteneur doit déclarer requests et limits pour cpu et memory
