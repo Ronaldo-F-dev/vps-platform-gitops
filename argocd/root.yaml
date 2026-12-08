@@ -1,0 +1,20 @@
+# Application racine (app-of-apps) : seule Application appliquée à la main. Elle crée toutes les autres
+# à partir de argocd/apps. Voir docs/argocd.md.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: platform
+spec:
+  project: vps-platform
+  source:
+    repoURL: https://github.com/Ronaldo-F-dev/vps-platform-gitops.git
+    targetRevision: main
+    path: argocd/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: platform
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
